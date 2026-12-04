@@ -44,9 +44,8 @@ function mean(xs: number[]): number {
 
 function median(xs: number[]): number {
   const s = [...xs].sort((a, b) => a - b);
-  const n = s.length;
-  if (n === 0) return 1;
-  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  if (s.length === 0) return 1;
+  return s[Math.floor(s.length / 2)];
 }
 
 // Log-linear slope of daily visits over the last `window` days.
